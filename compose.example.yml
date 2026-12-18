@@ -7,7 +7,8 @@ services:
       - caddy-dashboard-data:/data
     restart: unless-stopped
     ports:
-      - 9080:9080
+      # PORT (from the shell or .env) picks the host port; the container side is fixed.
+      - "${PORT:-9080}:9080"
     environment:
       - PORT=9080
       - LOG_PATH=/config/access.log
