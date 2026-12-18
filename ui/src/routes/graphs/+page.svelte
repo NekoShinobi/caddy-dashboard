@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import { theme } from '$lib/theme.svelte';
-	import { colorTheme } from '$lib/color-theme.svelte';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
+	import { colorTheme } from '#lib/color-theme.svelte.ts';
+	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
 	import {
 		Chart,
 		LineController,

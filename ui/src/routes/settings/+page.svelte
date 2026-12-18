@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Tabs, ToggleGroup } from 'bits-ui';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
-	import { auth } from '$lib/auth.svelte';
-	import { theme } from '$lib/theme.svelte';
-	import { colorTheme } from '$lib/color-theme.svelte';
-	import { THEMES } from '$lib/themes';
-	import { MIN_PASSWORD_LENGTH, hashPassword, validatePassword } from '$lib/crypto';
+	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import { auth } from '#lib/auth.svelte.ts';
+	import { theme } from '#lib/theme.svelte.ts';
+	import { colorTheme } from '#lib/color-theme.svelte.ts';
+	import { THEMES } from '#lib/themes.ts';
+	import { MIN_PASSWORD_LENGTH, hashPassword, validatePassword } from '#lib/crypto.ts';
 
 	type Tab = 'account' | 'users' | 'site';
 	let tab = $state<Tab>('account');
@@ -789,7 +789,7 @@
 	{@const username = deleteTarget}
 	<ConfirmDialog
 		open={true}
-		onOpenChange={(open) => {
+		onOpenChange={(open: boolean) => {
 			if (!open) deleteTarget = null;
 		}}
 		title="Delete user?"

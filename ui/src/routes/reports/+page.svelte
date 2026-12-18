@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { resolve } from '$app/paths';
 	import { marked } from 'marked';
 	import DOMPurify from 'dompurify';
-	import AppDialog from '$lib/components/AppDialog.svelte';
-	import { timeRange } from '$lib/time-range.svelte';
-	import TimeRangeSelector from '$lib/components/TimeRangeSelector.svelte';
-	import { anonymize } from '$lib/anonymize.svelte';
-	import { colorTheme } from '$lib/color-theme.svelte';
-	import { theme } from '$lib/theme.svelte';
-	import { auth } from '$lib/auth.svelte';
+	import AppDialog from '#lib/components/AppDialog.svelte';
+	import { timeRange } from '#lib/time-range.svelte.ts';
+	import TimeRangeSelector from '#lib/components/TimeRangeSelector.svelte';
+	import { anonymize } from '#lib/anonymize.svelte.ts';
+	import { colorTheme } from '#lib/color-theme.svelte.ts';
+	import { theme } from '#lib/theme.svelte.ts';
+	import { auth } from '#lib/auth.svelte.ts';
 
 	const renderer = new marked.Renderer();
 	marked.setOptions({ renderer, gfm: true, breaks: true });
@@ -673,7 +673,7 @@
 	{@const rate = errorRate(row)}
 	<AppDialog
 		open={true}
-		onOpenChange={(open) => {
+		onOpenChange={(open: boolean) => {
 			if (!open) selectedIpReport = null;
 		}}
 		title={anonymize.on ? 'Client report' : row.ip}
@@ -754,7 +754,7 @@
 	{@const row = selectedPayload}
 	<AppDialog
 		open={true}
-		onOpenChange={(open) => {
+		onOpenChange={(open: boolean) => {
 			if (!open) selectedPayload = null;
 		}}
 		title="Payload details"

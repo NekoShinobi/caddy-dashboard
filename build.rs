@@ -48,17 +48,18 @@ fn year_month_from_unix(secs: u64) -> (u32, u32) {
 
 fn try_download(url: &str, dest: &PathBuf) -> bool {
     println!("cargo:warning=GeoIP: downloading {url}");
-    let agent = ureq::AgentBuilder::new()
-        .timeout(std::time::Duration::from_secs(180))
-        .build();
-    let resp: ureq::Response = match agent.get(url).call() {
+    let agent = ureq::Agent::config_builder()
+        .timeout_global(Some(std::time::Duration::from_secs(180)))
+        .build()
+        .new_agent();
+    let resp = match agent.get(url).call() {
         Ok(r) => r,
         Err(e) => {
             println!("cargo:warning=GeoIP: download failed: {e}");
             return false;
         }
     };
-    let mut gz = GzDecoder::new(resp.into_reader());
+    let mut gz = GzDecoder::new(resp.into_body().into_reader());
     fs::create_dir_all(dest.parent().unwrap()).unwrap();
     let mut f = match fs::File::create(dest) {
         Ok(f) => f,

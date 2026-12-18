@@ -2,10 +2,10 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { Switch, Toggle } from 'bits-ui';
 	import { resolve } from '$app/paths';
-	import { anonymize, anonHost, anonIP, anonPathKey } from '$lib/anonymize.svelte';
-	import { colorTheme } from '$lib/color-theme.svelte';
-	import { theme } from '$lib/theme.svelte';
-	import { timeRange } from '$lib/time-range.svelte';
+	import { anonymize, anonHost, anonIP, anonPathKey } from '#lib/anonymize.svelte.ts';
+	import { colorTheme } from '#lib/color-theme.svelte.ts';
+	import { theme } from '#lib/theme.svelte.ts';
+	import { timeRange } from '#lib/time-range.svelte.ts';
 	import TimeRangeSelector from './TimeRangeSelector.svelte';
 	import UAModal from './UAModal.svelte';
 	import {
