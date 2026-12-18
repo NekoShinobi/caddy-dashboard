@@ -46,7 +46,7 @@ services:
         DEV_GID: ${DEV_GID:-1000}
     working_dir: /app/ui
     ports:
-      - "${UI_PORT:-5173}:5173"
+      - "${UI_PORT:-5175}:5173"
     volumes:
       - ./ui:/app/ui
       # Shadow everything the container generates so it never lands in the host
@@ -63,6 +63,9 @@ services:
       # Without the cache dir here, bun fails with "unable to write files to
       # tempdir: AccessDenied" the moment it tries to populate the volume.
       - DEV_CHOWN_PATHS=/app/ui/node_modules /app/ui/.svelte-kit /tmp/bun-cache
+      # Vite's port inside the container, fixed to match the right-hand side of
+      # the mapping above. The host's UI_PORT only moves the published port.
+      - UI_PORT=5173
       # Vite proxies /api to the api service, not to its own localhost.
       - API_URL=http://api:${PORT:-9080}
       # inotify does not reliably cross a bind mount; on a native Linux mount

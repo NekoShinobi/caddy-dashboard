@@ -22,3 +22,6 @@ access-gen.log
 
 # Dev container data, inspectable from the host
 .devdata/
+
+# Local port and environment overrides, loaded by just and Compose
+.env
