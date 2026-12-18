@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { auth } from '$lib/auth.svelte';
-	import { MIN_PASSWORD_LENGTH } from '$lib/crypto';
+	import { auth } from '#lib/auth.svelte.ts';
+	import { MIN_PASSWORD_LENGTH } from '#lib/crypto.ts';
 
 	let { children } = $props();
 

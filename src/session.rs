@@ -2,13 +2,15 @@ use actix_web::{
     HttpRequest,
     cookie::{Cookie, SameSite, time::Duration},
 };
-use rand::{RngCore, rngs::OsRng};
+use rand::{TryRng, rngs::SysRng};
 
 pub const COOKIE_NAME: &str = "cd_session";
 
 pub fn generate_token() -> String {
     let mut bytes = [0u8; 32];
-    OsRng.fill_bytes(&mut bytes);
+    SysRng
+        .try_fill_bytes(&mut bytes)
+        .expect("system randomness unavailable");
     bytes.iter().fold(String::with_capacity(64), |mut s, b| {
         use std::fmt::Write;
         write!(s, "{b:02x}").unwrap();

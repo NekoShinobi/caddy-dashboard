@@ -13,11 +13,11 @@ impl GeoIpDb {
 
     pub fn lookup_city(&self, ip: std::net::IpAddr) -> Option<(f64, f64)> {
         let city: maxminddb::geoip2::City = match self {
-            Self::Embedded(r) => r.lookup(ip).ok()?,
-            Self::File(r) => r.lookup(ip).ok()?,
+            Self::Embedded(r) => r.lookup(ip).ok()?.decode().ok()??,
+            Self::File(r) => r.lookup(ip).ok()?.decode().ok()??,
             Self::None => return None,
         };
-        let loc = city.location.as_ref()?;
+        let loc = city.location;
         Some((loc.latitude?, loc.longitude?))
     }
 }

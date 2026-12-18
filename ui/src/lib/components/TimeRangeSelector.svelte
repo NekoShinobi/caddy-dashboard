@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { timeRange, TIME_RANGES } from '$lib/time-range.svelte';
+	import { timeRange, TIME_RANGES } from '#lib/time-range.svelte.ts';
 	import SegmentedControl from './SegmentedControl.svelte';
 
 	let { onchange }: { onchange?: () => void } = $props();

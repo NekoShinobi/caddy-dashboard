@@ -3,9 +3,9 @@
 	import { fade } from 'svelte/transition';
 	import './layout.css';
 	import './layout-v2.css';
-	import AuthGate from '$lib/components/AuthGate.svelte';
-	import AppShell from '$lib/components/AppShell-v2.svelte';
-	import { theme } from '$lib/theme.svelte';
+	import AuthGate from '#lib/components/AuthGate.svelte';
+	import AppShell from '#lib/components/AppShell-v2.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
 
 	let { children } = $props();
 

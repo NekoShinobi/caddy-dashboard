@@ -1,13 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Toggle } from 'bits-ui';
-	import { page as appPage } from '$app/stores';
-	import { get } from 'svelte/store';
-	import { anonymize, anonIP, anonHost } from '$lib/anonymize.svelte';
-	import { colorTheme } from '$lib/color-theme.svelte';
-	import { theme } from '$lib/theme.svelte';
-	import LogEntryModal from '$lib/components/LogEntryModal.svelte';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
+	import { page as appPage } from '$app/state';
+	import { anonymize, anonIP, anonHost } from '#lib/anonymize.svelte.ts';
+	import { colorTheme } from '#lib/color-theme.svelte.ts';
+	import { theme } from '#lib/theme.svelte.ts';
+	import LogEntryModal from '#lib/components/LogEntryModal.svelte';
+	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
 
 	interface TlsInfo {
 		resumed: boolean;
@@ -233,7 +232,7 @@
 	}
 
 	onMount(() => {
-		const sp = get(appPage).url.searchParams;
+		const sp = appPage.url.searchParams;
 		const parts: string[] = [];
 		if (sp.get('status')) parts.push(`status:${sp.get('status')}`);
 		if (sp.get('host')) parts.push(`host:${sp.get('host')}`);

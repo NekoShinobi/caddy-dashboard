@@ -6,14 +6,14 @@
 # Vite is only tested against Node upstream, so this is the supported
 # combination rather than a workaround. `bun run build` is unaffected — a build
 # proxies nothing — which is why the production Dockerfile can stay on Bun.
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 
 ARG DEV_UID=1000
 ARG DEV_GID=1000
 ENV DEV_UID=${DEV_UID}
 ENV DEV_GID=${DEV_GID}
 
-COPY --from=oven/bun:1.4.0 /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=oven/bun:1.4.5 /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 
 # gosu lets the entrypoint hand the named volumes over to the host user before
@@ -22,7 +22,7 @@ RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 RUN apt-get update && apt-get install -y --no-install-recommends gosu \
     && rm -rf /var/lib/apt/lists/*
 
-# node:24 ships a `node` user at uid 1000, so a host uid of 1000 collides.
+# node:26 ships a `node` user at uid 1000, so a host uid of 1000 collides.
 # --non-unique keeps useradd from failing on that.
 RUN if ! getent group "${DEV_GID}" >/dev/null; then groupadd --gid "${DEV_GID}" app; fi \
     && if ! getent passwd "${DEV_UID}" >/dev/null; then \

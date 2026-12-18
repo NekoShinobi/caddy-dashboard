@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
-	import { colorTheme } from '$lib/color-theme.svelte';
-	import { theme } from '$lib/theme.svelte';
-	import { THEMES } from '$lib/themes';
+	import { colorTheme } from '#lib/color-theme.svelte.ts';
+	import { theme } from '#lib/theme.svelte.ts';
+	import { THEMES } from '#lib/themes.ts';
 
 	function quad(id: string): [string, string, string, string] {
 		const selected = THEMES.find((item) => item.id === id) ?? THEMES[0];

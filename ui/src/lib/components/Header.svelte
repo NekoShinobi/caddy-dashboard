@@ -3,9 +3,9 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { Toggle } from 'bits-ui';
-	import { theme } from '$lib/theme.svelte';
-	import { anonymize } from '$lib/anonymize.svelte';
-	import { auth } from '$lib/auth.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
+	import { anonymize } from '#lib/anonymize.svelte.ts';
+	import { auth } from '#lib/auth.svelte.ts';
 	import ThemePicker from './ThemePicker.svelte';
 
 	const links = [

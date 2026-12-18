@@ -1,3 +1,4 @@
+import kitConfig from './kit.config.js';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -22,7 +23,7 @@ const apiTarget = process.env.API_URL ?? 'http://localhost:9080';
 const usePolling = process.env.VITE_USE_POLLING === 'true';
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit()],
+	plugins: [tailwindcss(), sveltekit(kitConfig)],
 	// `leaflet` and `leaflet.markercluster` are reached only through dynamic
 	// imports in routes/map/+page.svelte, so Vite's dependency scanner never
 	// sees them at startup. Without this the optimizer discovers them the first

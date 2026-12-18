@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { COUNTRY_COORDS } from '$lib/countries';
-	import { timeRange } from '$lib/time-range.svelte';
-	import TimeRangeSelector from '$lib/components/TimeRangeSelector.svelte';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
-	import AppDialog from '$lib/components/AppDialog.svelte';
-	import { anonymize } from '$lib/anonymize.svelte';
-	import { colorTheme } from '$lib/color-theme.svelte';
-	import { theme } from '$lib/theme.svelte';
+	import { COUNTRY_COORDS } from '#lib/countries.ts';
+	import { timeRange } from '#lib/time-range.svelte.ts';
+	import TimeRangeSelector from '#lib/components/TimeRangeSelector.svelte';
+	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
+	import AppDialog from '#lib/components/AppDialog.svelte';
+	import { anonymize } from '#lib/anonymize.svelte.ts';
+	import { colorTheme } from '#lib/color-theme.svelte.ts';
+	import { theme } from '#lib/theme.svelte.ts';
 	import type { Map, CircleMarker } from 'leaflet';
 
 	interface CountryCount {
@@ -296,7 +296,7 @@
 {#if selectedPoint}
 	<AppDialog
 		open={true}
-		onOpenChange={(open) => {
+		onOpenChange={(open: boolean) => {
 			if (!open) selectedPoint = null;
 		}}
 		title={selectedPoint.label}
