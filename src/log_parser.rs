@@ -1,6 +1,5 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::io::{BufRead, BufReader};
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TlsInfo {
@@ -45,15 +44,4 @@ pub struct LogEntry {
     pub user_id: String,
     #[serde(default)]
     pub resp_headers: HashMap<String, Vec<String>>,
-}
-
-pub fn parse_log_file(path: &str) -> Vec<LogEntry> {
-    let Ok(file) = std::fs::File::open(path) else {
-        return Vec::new();
-    };
-    BufReader::new(file)
-        .lines()
-        .map_while(Result::ok)
-        .filter_map(|line| serde_json::from_str(&line).ok())
-        .collect()
 }
