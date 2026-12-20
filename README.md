@@ -85,6 +85,8 @@ Then build and start the service:
 docker compose up --build -d
 ```
 
+To publish the dashboard on a different host port, set `PORT` in the shell or in a `.env` file next to `compose.yml`, for example `PORT=8080 docker compose up --build -d`.
+
 Open [http://localhost:9080](http://localhost:9080) and create the first admin account. Registration closes automatically after that account is created; admins can add more users from **Settings → User Management**.
 
 > [!NOTE]
@@ -179,7 +181,7 @@ All settings are environment variables. The example Compose file includes ready-
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `PORT` | `9080` | Dashboard HTTP port |
+| `PORT` | `9080` | Dashboard HTTP port. With the example Compose file this sets the published host port; the container always listens on `9080` |
 | `LOG_PATH` | `/config/access.log` | Caddy JSON access-log path |
 | `DATA_DIR` | `./data` | Directory containing the persistent redb database |
 | `RETENTION_DAYS` | `0` | Delete records older than this many days; `0` keeps them indefinitely |
@@ -251,7 +253,22 @@ just setup
 just dev
 ```
 
-The frontend is available through Vite and proxies `/api` requests to the backend on port `9080`. To append current-timestamp sample traffic while developing:
+Open [http://localhost:5175](http://localhost:5175). Vite serves the frontend there and proxies `/api` requests to the backend on port `9080`.
+
+`just up-dev` runs the same stack in containers instead. Both read the ports from the environment or from a `.env` file in the repository root:
+
+| Variable | Default | `just dev` | `just up-dev` |
+| :--- | :--- | :--- | :--- |
+| `PORT` | `9080` | Port the backend listens on, and the one Vite proxies `/api` to | Backend port, both in the container and published on the host |
+| `UI_PORT` | `5175` | Port Vite listens on | Host port published for Vite, which stays on `5173` inside the container |
+
+```bash
+PORT=9090 UI_PORT=5180 just dev
+```
+
+Vite exits with an error if the chosen UI port is already in use, rather than moving to another one. With `just dev`, set `API_URL` to proxy `/api` to a backend somewhere else; it takes precedence over `PORT`.
+
+To append current-timestamp sample traffic while developing:
 
 ```bash
 just inject-logs             # continuous stream, one request per second

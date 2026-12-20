@@ -14,8 +14,12 @@ const hmrClientPort = process.env.HMR_CLIENT_PORT;
 
 // On the host the API is a sibling process on localhost; under `just up-dev`
 // it is a separate container, where localhost would be the Vite container
-// itself. compose.dev.yml sets API_URL accordingly.
-const apiTarget = process.env.API_URL ?? 'http://localhost:9080';
+// itself. compose.dev.yml sets API_URL accordingly. PORT is the same variable
+// the API binds to, so changing it moves both ends of the proxy together.
+const apiTarget = process.env.API_URL || `http://localhost:${process.env.PORT || '9080'}`;
+
+// Not Vite's stock 5173, which other projects on the same machine tend to hold.
+const uiPort = Number(process.env.UI_PORT || '5175');
 
 // Polling is required where inotify does not cross the mount (a dev container,
 // Docker Desktop, a network filesystem) and is wasted CPU everywhere else, so
@@ -34,6 +38,10 @@ export default defineConfig({
 	},
 	server: {
 		host: '0.0.0.0',
+		port: uiPort,
+		// Fail when the port is taken instead of silently moving to the next one,
+		// which would leave you looking at some other project's dev server.
+		strictPort: true,
 		allowedHosts: true,
 		...(hmrClientPort ? { hmr: { clientPort: Number(hmrClientPort) } } : {}),
 		watch: {
