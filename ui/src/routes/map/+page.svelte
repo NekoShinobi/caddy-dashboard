@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
+	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
 	import { COUNTRY_COORDS } from '#lib/countries.ts';
 	import { timeRange } from '#lib/time-range.svelte.ts';
@@ -9,7 +10,7 @@
 	import { anonymize } from '#lib/anonymize.svelte.ts';
 	import { colorTheme } from '#lib/color-theme.svelte.ts';
 	import { theme } from '#lib/theme.svelte.ts';
-	import type { Map, CircleMarker } from 'leaflet';
+	import type { Map, CircleMarker, Layer } from 'leaflet';
 
 	interface CountryCount {
 		country: string;
@@ -22,6 +23,7 @@
 		count: number;
 		top_ips: string[];
 	}
+	type RequestMarker = CircleMarker & { requestCount: number };
 	type GeoMode = 'country' | 'cluster';
 
 	interface SelectedPoint {
@@ -39,7 +41,7 @@
 	let mapEl = $state<HTMLDivElement | null>(null);
 	let leafletMap: Map | null = null;
 	let markers: CircleMarker[] = [];
-	let clusterGroup: any = null;
+	let clusterGroup: Layer | null = null;
 	let data = $state<CountryCount[]>([]);
 	let loading = $state(true);
 	let error = $state('');
@@ -53,15 +55,15 @@
 		return colorTheme.theme[theme.dark ? 'dark' : 'light'].blue;
 	}
 
+	const compactCount = new Intl.NumberFormat('en', { notation: 'compact' });
+
+	// Use the default cluster styling, but count requests across locations.
 	function clusterIcon(count: number) {
-		const size = Math.round(Math.min(56, 28 + Math.log1p(count) * 4));
-		const half = size / 2;
-		const clusterAccent = accent();
+		const size = count < 10 ? 'small' : count < 100 ? 'medium' : 'large';
 		return L!.divIcon({
-			html: `<div class="request-cluster" style="width:${size}px;height:${size}px;background:${clusterAccent};border-color:${clusterAccent}">${count >= 1000 ? (count / 1000).toFixed(1) + 'k' : count}</div>`,
-			className: '',
-			iconSize: [size, size],
-			iconAnchor: [half, half]
+			html: `<div><span>${compactCount.format(count)}</span></div>`,
+			className: `marker-cluster marker-cluster-${size}`,
+			iconSize: [40, 40]
 		});
 	}
 
@@ -75,7 +77,7 @@
 		noGeoip = false;
 
 		try {
-			const params = new URLSearchParams();
+			const params = new SvelteURLSearchParams();
 			const since = timeRange.sinceParam();
 			if (since) params.set('since', since);
 			if (nextMode === 'cluster') params.set('mode', 'precise');
@@ -99,12 +101,18 @@
 			if (json.mode === 'precise') {
 				const raw: PrecisePoint[] = json.points;
 				if (raw.length > 0) {
-					clusterGroup = L.markerClusterGroup({
+					const [{ MarkerClusterGroup }] = await Promise.all([
+						import('leaflet.markercluster'),
+						import('leaflet.markercluster/dist/MarkerCluster.Default.css')
+					]);
+					if (destroyed || requestController !== controller) return;
+
+					const group = new MarkerClusterGroup<RequestMarker>({
 						maxClusterRadius: 60,
-						iconCreateFunction: (cluster: any) => {
-							const total: number = cluster
+						iconCreateFunction: (cluster) => {
+							const total = cluster
 								.getAllChildMarkers()
-								.reduce((sum: number, marker: any) => sum + (marker._weight ?? 1), 0);
+								.reduce((sum, marker) => sum + marker.requestCount, 0);
 							return clusterIcon(total);
 						},
 						spiderfyOnMaxZoom: true,
@@ -113,7 +121,7 @@
 
 					for (const point of raw) {
 						const radius = Math.min(18, 6 + Math.log1p(point.count) * 2);
-						const marker: any = L.circleMarker([point.lat, point.lng], {
+						const marker = L.circleMarker([point.lat, point.lng], {
 							radius,
 							color: accent(),
 							fillColor: accent(),
@@ -128,10 +136,11 @@
 									ips: point.top_ips
 								};
 							});
-						marker._weight = point.count;
-						clusterGroup.addLayer(marker);
+						group.addLayer(Object.assign(marker, { requestCount: point.count }));
 					}
 
+					// The plugin types use Leaflet 2 generics, so TS misses the inherited Layer methods on 1.9.
+					clusterGroup = group as unknown as Layer;
 					leafletMap.addLayer(clusterGroup);
 				}
 			} else {
@@ -176,9 +185,6 @@
 		if (!mapEl) return;
 		const leaflet = (await import('leaflet')).default;
 		await import('leaflet/dist/leaflet.css');
-		await import('leaflet.markercluster');
-		await import('leaflet.markercluster/dist/MarkerCluster.css');
-		await import('leaflet.markercluster/dist/MarkerCluster.Default.css');
 		if (destroyed || !mapEl) return;
 		L = leaflet;
 
@@ -390,19 +396,9 @@
 		transform: translateY(1px);
 	}
 
-	:global(.request-cluster) {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border: 2px solid;
-		border-radius: 999px;
-		color: white;
-		font:
-			600 0.7rem/1 ui-monospace,
-			SFMono-Regular,
-			Menlo,
-			monospace;
-		box-shadow: 0 8px 18px oklch(0.12 0.02 230 / 0.22);
+	/* The default cluster backgrounds stay bright in both themes. */
+	:global(.marker-cluster) {
+		color: #111;
 	}
 
 	:global(.leaflet-container) {
