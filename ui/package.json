@@ -6,7 +6,7 @@
 	"imports": {
 		"#lib/*": "./src/lib/*"
 	},
-	"packageManager": "bun@1.4.5",
+	"packageManager": "bun@1.5.0",
 	"scripts": {
 		"dev": "vite dev",
 		"dev:clean": "rm -rf .svelte-kit node_modules/.vite && vite dev --force",
@@ -20,15 +20,15 @@
 		"lint": "prettier --check . && eslint ."
 	},
 	"dependencies": {
-		"@fontsource-variable/dm-sans": "^5.3.0",
-		"@fontsource-variable/jetbrains-mono": "^5.3.0",
-		"bits-ui": "^2.20.3",
-		"chart.js": "^4.6.1",
-		"dompurify": "^3.4.17",
+		"@fontsource-variable/dm-sans": "^5.3.1",
+		"@fontsource-variable/jetbrains-mono": "^5.3.1",
+		"bits-ui": "^2.24.3",
+		"chart.js": "^4.6.3",
+		"dompurify": "^3.5.2",
 		"leaflet": "^1.9.4",
 		"leaflet.markercluster": "^1.5.3",
-		"marked": "^18.1.2",
-		"ua-parser-js": "^2.0.10"
+		"marked": "^18.4.4",
+		"ua-parser-js": "^2.0.11"
 	},
 	"overrides": {
 		"@types/leaflet": "^1.9.22"
@@ -36,26 +36,27 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
-		"@sveltejs/adapter-static": "^4.0.0",
-		"@sveltejs/kit": "^3.0.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
-		"@tailwindcss/vite": "^4.3.3",
-		"@types/leaflet": "^1.9.22",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/leaflet": "^1.9.23",
 		"@types/leaflet.markercluster": "^1.5.6",
-		"@types/node": "^26.6.6",
-		"@typescript/native": "npm:typescript@^7.0.0",
-		"eslint": "^10.14.0",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-svelte": "^3.23.1",
-		"globals": "^17.14.0",
-		"prettier": "^3.9.10",
+		"@types/node": "^26.6.12",
+		"@typescript/native": "npm:typescript@^7.1.2",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-svelte": "^3.24.1",
+		"globals": "^17.15.1",
+		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.1.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
-		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.8",
-		"tailwindcss": "^4.3.3",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.72.1",
-		"vite": "^8.3.5"
+		"typescript-eslint": "^8.77.0",
+		"vite": "^8.4.5"
 	}
 }
