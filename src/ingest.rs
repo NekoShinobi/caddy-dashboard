@@ -1,6 +1,6 @@
 use crate::db::{META, META_LAST_INODE, META_LAST_POS};
 use crate::log_parser::LogEntry;
-use redb::{Database, ReadableDatabase};
+use redb::{Database, ReadableDatabase, ReadableTable};
 use std::io::{BufRead, BufReader, Seek, SeekFrom};
 use std::os::unix::fs::MetadataExt;
 use std::sync::Arc;
