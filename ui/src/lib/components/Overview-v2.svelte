@@ -372,9 +372,9 @@
 							></canvas>
 						{:else}
 							<div class="chart-empty-v2">
-								<strong>No timeline data</strong><span
-									>Request totals are available, but no timeline buckets were returned.</span
-								>
+								<strong>No timeline data</strong><span>
+									Request totals are available, but no timeline buckets were returned.
+								</span>
 							</div>
 						{/if}
 					</div>
@@ -426,8 +426,10 @@
 						{#each stats.top_paths.slice(0, 6) as [path, count], index (path)}
 							<li>
 								<span class="rank-index-v2">{String(index + 1).padStart(2, '0')}</span><a
-									href={resolve(pathLogsLink(path))}>{anonymize.on ? anonPathKey(path) : path}</a
-								><span>{count.toLocaleString()}</span>
+									href={resolve(pathLogsLink(path))}
+								>
+									{anonymize.on ? anonPathKey(path) : path}
+								</a><span>{count.toLocaleString()}</span>
 							</li>
 						{/each}
 					</ol>
@@ -446,8 +448,9 @@
 							<li>
 								<span class="rank-index-v2">{String(index + 1).padStart(2, '0')}</span><a
 									href={resolve(`/logs?ip=${encodeURIComponent(ip)}`)}
-									>{anonymize.on ? anonIP(ip) : ip}</a
-								><span>{count.toLocaleString()}</span>
+								>
+									{anonymize.on ? anonIP(ip) : ip}
+								</a><span>{count.toLocaleString()}</span>
 							</li>
 						{/each}
 					</ol>
@@ -460,28 +463,29 @@
 								<h2>Slowest paths</h2>
 								<p>Sorted by p99 latency</p>
 							</div>
-							<label class="filter-field-v2" for="slow-path-filter"
-								><span>Filter</span><input
+							<label class="filter-field-v2" for="slow-path-filter">
+								<span>Filter</span><input
 									id="slow-path-filter"
 									type="search"
 									bind:value={slowFilter}
 									placeholder="Filter path"
-								/></label
-							>
+								/>
+							</label>
 						</header>
 						<div class="table-wrap-v2">
 							<table>
 								<thead><tr><th>Path</th><th>Requests</th><th>Average</th><th>p99</th></tr></thead>
 								<tbody>
 									{#each filteredSlowPaths as row (row.path)}
-										<tr
-											><td
-												><a href={resolve(pathLogsLink(row.path))}
-													>{anonymize.on ? anonPathKey(row.path) : row.path}</a
-												></td
-											><td>{row.count.toLocaleString()}</td><td>{formatDurationMs(row.avg_ms)}</td
-											><td class="latency-v2">{formatDurationMs(row.p99_ms)}</td></tr
-										>
+										<tr>
+											<td>
+												<a href={resolve(pathLogsLink(row.path))}>
+													{anonymize.on ? anonPathKey(row.path) : row.path}
+												</a>
+											</td><td>{row.count.toLocaleString()}</td><td>
+												{formatDurationMs(row.avg_ms)}
+											</td><td class="latency-v2">{formatDurationMs(row.p99_ms)}</td>
+										</tr>
 									{:else}
 										<tr><td class="table-empty-v2" colspan="4">No paths match this filter.</td></tr>
 									{/each}
@@ -503,9 +507,9 @@
 						</header>
 						<ul class="compact-list-v2">
 							{#each stats.top_hosts.slice(0, 5) as [host, count] (host)}<li>
-									<a href={resolve(`/logs?host=${encodeURIComponent(host)}`)}
-										>{anonymize.on ? anonHost(host) : host}</a
-									><span>{count.toLocaleString()}</span>
+									<a href={resolve(`/logs?host=${encodeURIComponent(host)}`)}>
+										{anonymize.on ? anonHost(host) : host}
+									</a><span>{count.toLocaleString()}</span>
 								</li>{/each}
 						</ul>
 					</section>
@@ -535,9 +539,9 @@
 						</header>
 						<ul class="compact-list-v2">
 							{#each stats.top_user_agents.slice(0, 5) as [ua, count] (ua)}<li>
-									<button type="button" onclick={() => (selectedUA = ua)} title="Parse user agent"
-										>{ua}</button
-									><span>{count.toLocaleString()}</span>
+									<button type="button" onclick={() => (selectedUA = ua)} title="Parse user agent">
+										{ua}
+									</button><span>{count.toLocaleString()}</span>
 								</li>{/each}
 						</ul>
 					</section>

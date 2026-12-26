@@ -326,9 +326,9 @@
 				<h2 class="font-semibold">AI Traffic Analysis</h2>
 				<span class="text-xs text-neutral-400 dark:text-white/30">last 24 hours · via Ollama</span>
 				{#if aiSavedAt && !aiRunning}
-					<span class="text-xs text-neutral-400 dark:text-white/30"
-						>· saved {aiSavedAt.toLocaleString()}</span
-					>
+					<span class="text-xs text-neutral-400 dark:text-white/30">
+						· saved {aiSavedAt.toLocaleString()}
+					</span>
 				{/if}
 				<button
 					onclick={runAiAnalysis}
@@ -363,8 +363,10 @@
 							viewBox="0 0 24 24"
 							fill="none"
 							stroke="currentColor"
-							stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" /></svg
+							stroke-width="2"
 						>
+							<polygon points="5 3 19 12 5 21 5 3" />
+						</svg>
 						{aiDone ? 'Re-run' : 'Run analysis'}
 					{/if}
 				</button>
@@ -425,8 +427,9 @@
 			{#if !loading}
 				<span
 					class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-500 dark:bg-white/10 dark:text-white/50"
-					>{data.length} IPs</span
 				>
+					{data.length} IPs
+				</span>
 			{/if}
 		</div>
 
@@ -456,24 +459,24 @@
 							class="border-b border-neutral-200 bg-neutral-50 text-left dark:border-white/10 dark:bg-white/5"
 						>
 							<th class="px-4 py-3 font-medium text-neutral-500 dark:text-white/50">IP Address</th>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>Requests</th
-							>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>4xx</th
-							>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>5xx</th
-							>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>Error Rate</th
-							>
-							<th class="px-4 py-3 font-medium text-neutral-500 dark:text-white/50"
-								>Top Error Endpoints</th
-							>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>Actions</th
-							>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								Requests
+							</th>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								4xx
+							</th>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								5xx
+							</th>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								Error Rate
+							</th>
+							<th class="px-4 py-3 font-medium text-neutral-500 dark:text-white/50">
+								Top Error Endpoints
+							</th>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								Actions
+							</th>
 						</tr>
 					</thead>
 					<tbody class="divide-y divide-neutral-100 dark:divide-white/5">
@@ -481,22 +484,27 @@
 							{@const rate = errorRate(row)}
 							<tr class="interactive-row">
 								<td class="px-4 py-3">
-									<span class="font-mono text-xs {anonymize.on ? 'blur-sm select-none' : ''}"
-										>{row.ip}</span
-									>
+									<span class="font-mono text-xs {anonymize.on ? 'blur-sm select-none' : ''}">
+										{row.ip}
+									</span>
 								</td>
 								<td
 									class="px-4 py-3 text-right font-mono text-xs text-neutral-500 dark:text-white/50"
-									>{row.total.toLocaleString()}</td
 								>
+									{row.total.toLocaleString()}
+								</td>
 								<td
 									class="px-4 py-3 text-right font-mono text-xs font-semibold"
-									style="color:{tc().yellow}">{row.errors_4xx.toLocaleString()}</td
+									style="color:{tc().yellow}"
 								>
+									{row.errors_4xx.toLocaleString()}
+								</td>
 								<td
 									class="px-4 py-3 text-right font-mono text-xs font-semibold"
-									style="color:{tc().red}">{row.errors_5xx.toLocaleString()}</td
+									style="color:{tc().red}"
 								>
+									{row.errors_5xx.toLocaleString()}
+								</td>
 								<td class="px-4 py-3 text-right">
 									<span
 										class="rounded-full px-2 py-0.5 text-xs font-semibold"
@@ -513,24 +521,29 @@
 											>
 												<span
 													class="shrink-0 text-xs font-semibold"
-													style="color:{methodColor(ep.method)}">{ep.method}</span
+													style="color:{methodColor(ep.method)}"
 												>
+													{ep.method}
+												</span>
 												<span
 													class="truncate font-mono text-xs text-neutral-600 dark:text-white/60 {anonymize.on
 														? 'blur-sm select-none'
 														: ''}"
-													title={anonymize.on ? '' : ep.path}>{ep.path}</span
+													title={anonymize.on ? '' : ep.path}
 												>
-												<span class="shrink-0 text-xs text-neutral-400 dark:text-white/30"
-													>×{ep.errors}</span
-												>
+													{ep.path}
+												</span>
+												<span class="shrink-0 text-xs text-neutral-400 dark:text-white/30">
+													×{ep.errors}
+												</span>
 											</span>
 										{/each}
 										{#if row.top_endpoints.length > 3}
 											<span
 												class="rounded border border-neutral-200 px-1.5 py-0.5 text-xs text-neutral-400 dark:border-white/10 dark:text-white/30"
-												>+{row.top_endpoints.length - 3} more</span
 											>
+												+{row.top_endpoints.length - 3} more
+											</span>
 										{/if}
 									</div>
 								</td>
@@ -604,60 +617,72 @@
 							<th class="px-4 py-3 font-medium text-neutral-500 dark:text-white/50">Time</th>
 							<th class="px-4 py-3 font-medium text-neutral-500 dark:text-white/50">Method</th>
 							<th class="px-4 py-3 font-medium text-neutral-500 dark:text-white/50">Host + Path</th>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>Status</th
-							>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>Size</th
-							>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>Duration</th
-							>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								Status
+							</th>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								Size
+							</th>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								Duration
+							</th>
 							<th class="px-4 py-3 font-medium text-neutral-500 dark:text-white/50">IP</th>
-							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50"
-								>Action</th
-							>
+							<th class="px-4 py-3 text-right font-medium text-neutral-500 dark:text-white/50">
+								Action
+							</th>
 						</tr>
 					</thead>
 					<tbody class="divide-y divide-neutral-100 dark:divide-white/5">
 						{#each payloads as row (`${row.ts}-${row.ip}-${row.uri}`)}
 							<tr class="interactive-row">
-								<td class="px-4 py-2 font-mono text-xs text-neutral-500 dark:text-white/50"
-									>{new Date(row.ts * 1000).toLocaleString()}</td
-								>
+								<td class="px-4 py-2 font-mono text-xs text-neutral-500 dark:text-white/50">
+									{new Date(row.ts * 1000).toLocaleString()}
+								</td>
 								<td
 									class="px-4 py-2 font-mono text-xs font-semibold"
-									style="color:{methodColor(row.method)}">{row.method}</td
+									style="color:{methodColor(row.method)}"
 								>
+									{row.method}
+								</td>
 								<td
 									class="max-w-xs truncate px-4 py-2 font-mono text-xs text-neutral-600 dark:text-white/70 {anonymize.on
 										? 'blur-sm select-none'
 										: ''}"
-									title={anonymize.on ? '' : `${row.host}${row.uri}`}>{row.host}{row.uri}</td
+									title={anonymize.on ? '' : `${row.host}${row.uri}`}
 								>
+									{row.host}{row.uri}
+								</td>
 								<td
 									class="px-4 py-2 text-right font-mono text-xs font-semibold"
-									style="color:{statusColor(row.status)}">{row.status}</td
+									style="color:{statusColor(row.status)}"
 								>
+									{row.status}
+								</td>
 								<td
 									class="px-4 py-2 text-right font-mono text-xs font-semibold text-neutral-700 dark:text-white/80"
-									>{formatBytes(row.size)}</td
 								>
+									{formatBytes(row.size)}
+								</td>
 								<td
 									class="px-4 py-2 text-right font-mono text-xs text-neutral-500 dark:text-white/50"
-									>{formatDuration(row.duration)}</td
 								>
+									{formatDuration(row.duration)}
+								</td>
 								<td
 									class="px-4 py-2 font-mono text-xs {anonymize.on
 										? 'blur-sm select-none'
-										: ''} text-neutral-400 dark:text-white/40">{row.ip}</td
+										: ''} text-neutral-400 dark:text-white/40"
 								>
+									{row.ip}
+								</td>
 								<td class="px-4 py-2 text-right">
 									<button
 										type="button"
 										class="button-secondary text-xs whitespace-nowrap"
-										onclick={() => (selectedPayload = row)}>Details</button
+										onclick={() => (selectedPayload = row)}
 									>
+										Details
+									</button>
 								</td>
 							</tr>
 						{/each}
@@ -690,15 +715,15 @@
 			</div>
 			<div class="metric-cell">
 				<span class="metric-label">4xx errors</span>
-				<strong class="metric-value" style="color:{tc().yellow}"
-					>{row.errors_4xx.toLocaleString()}</strong
-				>
+				<strong class="metric-value" style="color:{tc().yellow}">
+					{row.errors_4xx.toLocaleString()}
+				</strong>
 			</div>
 			<div class="metric-cell">
 				<span class="metric-label">5xx errors</span>
-				<strong class="metric-value" style="color:{tc().red}"
-					>{row.errors_5xx.toLocaleString()}</strong
-				>
+				<strong class="metric-value" style="color:{tc().red}">
+					{row.errors_5xx.toLocaleString()}
+				</strong>
 			</div>
 			<div class="metric-cell">
 				<span class="metric-label">Error rate</span>
@@ -725,19 +750,19 @@
 					<tbody>
 						{#each row.top_endpoints as endpoint (`${endpoint.method}-${endpoint.path}`)}
 							<tr>
-								<td class="px-3 py-2 font-semibold" style="color:{methodColor(endpoint.method)}"
-									>{endpoint.method}</td
-								>
-								<td class="px-3 py-2 font-mono {anonymize.on ? 'blur-sm select-none' : ''}"
-									>{endpoint.path}</td
-								>
+								<td class="px-3 py-2 font-semibold" style="color:{methodColor(endpoint.method)}">
+									{endpoint.method}
+								</td>
+								<td class="px-3 py-2 font-mono {anonymize.on ? 'blur-sm select-none' : ''}">
+									{endpoint.path}
+								</td>
 								<td class="px-3 py-2 text-right font-mono">{endpoint.errors}</td>
 								<td class="px-3 py-2">
 									<div class="flex flex-wrap gap-1">
 										{#each endpoint.codes as [code, count] (code)}
-											<span class="rounded px-1.5 py-0.5 font-mono" style={codeBadgeStyle(code)}
-												>{code} ×{count}</span
-											>
+											<span class="rounded px-1.5 py-0.5 font-mono" style={codeBadgeStyle(code)}>
+												{code} ×{count}
+											</span>
 										{/each}
 									</div>
 								</td>

@@ -282,9 +282,9 @@
 								(selectedPoint = { label: entry.country, count: entry.count, ips: entry.top_ips })}
 						>
 							<span class="font-mono font-semibold">{entry.country}</span>
-							<span class="font-mono text-sm text-[var(--app-muted-fg)]"
-								>{entry.count.toLocaleString()}</span
-							>
+							<span class="font-mono text-sm text-[var(--app-muted-fg)]">
+								{entry.count.toLocaleString()}
+							</span>
 						</button>
 					{/each}
 				</div>

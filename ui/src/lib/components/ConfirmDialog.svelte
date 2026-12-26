@@ -27,8 +27,9 @@
 			<header class="dialog-header">
 				<div>
 					<AlertDialog.Title class="dialog-title">{title}</AlertDialog.Title>
-					<AlertDialog.Description class="dialog-description">{description}</AlertDialog.Description
-					>
+					<AlertDialog.Description class="dialog-description">
+						{description}
+					</AlertDialog.Description>
 				</div>
 			</header>
 			<footer class="dialog-actions">
