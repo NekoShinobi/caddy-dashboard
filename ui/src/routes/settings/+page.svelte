@@ -320,8 +320,9 @@
 				{#if auth.user?.is_admin}
 					<span
 						class="mt-1 inline-block rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700 dark:bg-violet-500/15 dark:text-violet-400"
-						>Admin</span
 					>
+						Admin
+					</span>
 				{/if}
 			</div>
 
@@ -374,8 +375,9 @@
 										<rect x="9" y="9" width="7" height="7" fill={c4} rx="1.5" />
 									</svg>
 									<span class="truncate">{option.name}</span>
-									{#if colorTheme.id === option.id}<span class="ml-auto" aria-hidden="true">✓</span
-										>{/if}
+									{#if colorTheme.id === option.id}<span class="ml-auto" aria-hidden="true">
+											✓
+										</span>{/if}
 								</ToggleGroup.Item>
 							{/each}
 						</ToggleGroup.Root>
@@ -413,9 +415,9 @@
 							/>
 						</div>
 						<div>
-							<label class="mb-1 block text-sm font-medium" for="confirm-pw"
-								>Confirm new password</label
-							>
+							<label class="mb-1 block text-sm font-medium" for="confirm-pw">
+								Confirm new password
+							</label>
 							<input
 								id="confirm-pw"
 								type="password"
@@ -473,9 +475,9 @@
 							/>
 						</div>
 						<div>
-							<label class="mb-1 block text-sm font-medium" for="new-user-email"
-								>Email address</label
-							>
+							<label class="mb-1 block text-sm font-medium" for="new-user-email">
+								Email address
+							</label>
 							<input
 								id="new-user-email"
 								type="email"
@@ -553,8 +555,10 @@
 											<div>
 												<label
 													class="mb-1 block text-xs font-medium text-neutral-500 dark:text-white/40"
-													for="edit-username">Username</label
+													for="edit-username"
 												>
+													Username
+												</label>
 												<input
 													id="edit-username"
 													type="text"
@@ -566,8 +570,10 @@
 											<div>
 												<label
 													class="mb-1 block text-xs font-medium text-neutral-500 dark:text-white/40"
-													for="edit-email">Email address</label
+													for="edit-email"
 												>
+													Email address
+												</label>
 												<input
 													id="edit-email"
 													type="email"
@@ -590,8 +596,9 @@
 											/>
 											Admin
 											{#if u.is_admin && adminCount <= 1}
-												<span class="text-xs text-neutral-400 dark:text-white/30">(last admin)</span
-												>
+												<span class="text-xs text-neutral-400 dark:text-white/30">
+													(last admin)
+												</span>
 											{/if}
 										</label>
 										{#if editError}
@@ -625,20 +632,23 @@
 												{#if u.is_admin}
 													<span
 														class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700 dark:bg-violet-500/15 dark:text-violet-400"
-														>Admin</span
 													>
+														Admin
+													</span>
 												{/if}
 												{#if u.username === auth.user?.username}
 													<span
 														class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-500 dark:bg-white/10 dark:text-white/40"
-														>You</span
 													>
+														You
+													</span>
 												{/if}
 												{#if u.is_oidc}
 													<span
 														class="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-500/15 dark:text-sky-400"
-														>SSO</span
 													>
+														SSO
+													</span>
 												{/if}
 											</div>
 											{#if u.email}
@@ -666,8 +676,9 @@
 														autocomplete="new-password"
 														class="rounded-lg border border-neutral-200 bg-neutral-50 px-2 py-1 text-xs outline-none focus:border-neutral-400 dark:border-white/10 dark:bg-white/5"
 													/>
-													{#if resetError}<span class="text-xs text-red-500">{resetError}</span
-														>{/if}
+													{#if resetError}<span class="text-xs text-red-500">
+															{resetError}
+														</span>{/if}
 													<button
 														type="submit"
 														disabled={resetSubmitting}
@@ -738,13 +749,16 @@
 						type="button"
 						onclick={resetPrompt}
 						class="rounded-lg border border-neutral-200 px-2.5 py-1 text-xs text-neutral-500 hover:bg-neutral-100 dark:border-white/10 dark:text-white/50 dark:hover:bg-white/5"
-						>Reset to default</button
 					>
+						Reset to default
+					</button>
 				</div>
 				<p class="mb-4 text-sm text-neutral-500 dark:text-white/40">
 					Instructions sent to Ollama before the traffic data. Use <code
-						class="rounded bg-neutral-100 px-1 dark:bg-white/10">{'{summary}'}</code
-					> where the generated traffic stats should appear — it is required.
+						class="rounded bg-neutral-100 px-1 dark:bg-white/10"
+					>
+						{'{summary}'}
+					</code> where the generated traffic stats should appear — it is required.
 				</p>
 
 				{#if promptLoading}

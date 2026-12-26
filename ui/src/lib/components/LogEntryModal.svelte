@@ -145,11 +145,12 @@
 								<tr>
 									<th
 										class="w-48 px-3 py-2 text-left align-top font-normal text-neutral-400 dark:text-white/35"
-										>{name}</th
 									>
-									<td class="px-3 py-2 break-all text-neutral-700 dark:text-white/75"
-										>{values.join(', ')}</td
-									>
+										{name}
+									</th>
+									<td class="px-3 py-2 break-all text-neutral-700 dark:text-white/75">
+										{values.join(', ')}
+									</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -190,11 +191,12 @@
 								<tr>
 									<th
 										class="w-48 px-3 py-2 text-left align-top font-normal text-neutral-400 dark:text-white/35"
-										>{name}</th
 									>
-									<td class="px-3 py-2 break-all text-neutral-700 dark:text-white/75"
-										>{values.join(', ')}</td
-									>
+										{name}
+									</th>
+									<td class="px-3 py-2 break-all text-neutral-700 dark:text-white/75">
+										{values.join(', ')}
+									</td>
 								</tr>
 							{/each}
 						</tbody>

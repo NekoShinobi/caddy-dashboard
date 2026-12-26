@@ -289,8 +289,10 @@
 							viewBox="0 0 24 24"
 							fill="none"
 							stroke="currentColor"
-							stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12" /></svg
+							stroke-width="2.5"
 						>
+							<path d="M18 6L6 18M6 6l12 12" />
+						</svg>
 					</button>
 				{/if}
 			</div>
@@ -322,8 +324,10 @@
 				onPressedChange={(pressed) => (showHelp = pressed)}
 				title="Search syntax help"
 				aria-label="Toggle search help"
-				class="icon-button">?</Toggle.Root
+				class="icon-button"
 			>
+				?
+			</Toggle.Root>
 			<div class="flex items-center gap-2">
 				<label for="rows-per-page" class="text-sm text-neutral-500 dark:text-white/50">Rows</label>
 				<select
@@ -364,8 +368,9 @@
 							<div class="flex items-baseline gap-2">
 								<code
 									class="shrink-0 rounded bg-neutral-200 px-1.5 py-0.5 font-mono text-neutral-700 dark:bg-white/10 dark:text-white/70"
-									>{ex}</code
 								>
+									{ex}
+								</code>
 								<span class="text-neutral-500 dark:text-white/40">{desc}</span>
 							</div>
 						{/each}
@@ -375,15 +380,18 @@
 							class="text-[10px] font-medium tracking-wide text-neutral-500 uppercase dark:text-white/40"
 						>
 							Negation — prefix any filter with <code
-								class="rounded bg-neutral-200 px-1 dark:bg-white/10">-</code
+								class="rounded bg-neutral-200 px-1 dark:bg-white/10"
 							>
+								-
+							</code>
 						</div>
 						{#each [['-status:200', 'exclude status 200'], ['-ip:1.2.3.4', 'exclude an IP'], ['-host:cdn.example.com,api.example.com', 'exclude multiple hosts'], ['-method:GET', 'exclude GET requests'], ['-path:/healthz', 'exclude a path'], ['-path:/static/*', 'exclude a path glob']] as [ex, desc] (ex)}
 							<div class="flex items-baseline gap-2">
 								<code
 									class="shrink-0 rounded bg-neutral-200 px-1.5 py-0.5 font-mono text-neutral-700 dark:bg-white/10 dark:text-white/70"
-									>{ex}</code
 								>
+									{ex}
+								</code>
 								<span class="text-neutral-500 dark:text-white/40">{desc}</span>
 							</div>
 						{/each}
@@ -396,14 +404,15 @@
 							<div class="flex items-baseline gap-2">
 								<code
 									class="shrink-0 rounded bg-neutral-200 px-1.5 py-0.5 font-mono text-neutral-700 dark:bg-white/10 dark:text-white/70"
-									>login</code
 								>
+									login
+								</code>
 								<span class="text-neutral-500 dark:text-white/40">searches path, host, and IP</span>
 							</div>
 							<div class="pt-1 text-neutral-400 dark:text-white/30">
-								Combine tokens: <code class="rounded bg-neutral-200 px-1 dark:bg-white/10"
-									>status:5xx -path:/healthz method:GET</code
-								>
+								Combine tokens: <code class="rounded bg-neutral-200 px-1 dark:bg-white/10">
+									status:5xx -path:/healthz method:GET
+								</code>
 							</div>
 						</div>
 					</div>
@@ -444,41 +453,46 @@
 							<td
 								colspan="9"
 								class="px-4 py-10 text-center text-sm text-neutral-400 dark:text-white/30"
-								>No entries found</td
 							>
+								No entries found
+							</td>
 						</tr>
 					{/if}
 					{#each data.entries as entry (`${entry.ts}-${entry.request.client_ip}-${entry.request.uri}`)}
 						<tr class="interactive-row">
-							<td class="px-4 py-2 font-mono text-neutral-500 dark:text-white/60"
-								>{formatTs(entry.ts)}</td
-							>
+							<td class="px-4 py-2 font-mono text-neutral-500 dark:text-white/60">
+								{formatTs(entry.ts)}
+							</td>
 							<td
 								class="px-4 py-2 font-mono font-semibold"
-								style="color: {statusColor(entry.status)}">{entry.status}</td
+								style="color: {statusColor(entry.status)}"
 							>
-							<td class="px-4 py-2 font-mono text-neutral-700 dark:text-white/80"
-								>{entry.request.method}</td
-							>
-							<td class="px-4 py-2 font-mono text-neutral-600 dark:text-white/70"
-								>{anonymize.on ? anonHost(entry.request.host) : entry.request.host}</td
-							>
-							<td class="max-w-xs truncate px-4 py-2 font-mono text-neutral-600 dark:text-white/70"
-								>{entry.request.uri}</td
-							>
-							<td class="px-4 py-2 font-mono text-neutral-500 dark:text-white/60"
-								>{formatDuration(entry.duration)}</td
-							>
+								{entry.status}
+							</td>
+							<td class="px-4 py-2 font-mono text-neutral-700 dark:text-white/80">
+								{entry.request.method}
+							</td>
+							<td class="px-4 py-2 font-mono text-neutral-600 dark:text-white/70">
+								{anonymize.on ? anonHost(entry.request.host) : entry.request.host}
+							</td>
+							<td class="max-w-xs truncate px-4 py-2 font-mono text-neutral-600 dark:text-white/70">
+								{entry.request.uri}
+							</td>
+							<td class="px-4 py-2 font-mono text-neutral-500 dark:text-white/60">
+								{formatDuration(entry.duration)}
+							</td>
 							<td class="px-4 py-2 font-mono text-neutral-500 dark:text-white/60">{entry.size}</td>
-							<td class="px-4 py-2 font-mono text-neutral-400 dark:text-white/50"
-								>{anonymize.on ? anonIP(entry.request.client_ip) : entry.request.client_ip}</td
-							>
+							<td class="px-4 py-2 font-mono text-neutral-400 dark:text-white/50">
+								{anonymize.on ? anonIP(entry.request.client_ip) : entry.request.client_ip}
+							</td>
 							<td class="px-4 py-2 text-right">
 								<button
 									type="button"
 									class="button-secondary text-xs"
-									onclick={() => (selectedEntry = entry)}>Inspect</button
+									onclick={() => (selectedEntry = entry)}
 								>
+									Inspect
+								</button>
 							</td>
 						</tr>
 					{/each}

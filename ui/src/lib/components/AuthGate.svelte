@@ -166,9 +166,9 @@
 
 						{#if auth.needsSetup}
 							<div>
-								<label class="mb-1.5 block text-sm font-medium" for="auth-email"
-									>Email address</label
-								>
+								<label class="mb-1.5 block text-sm font-medium" for="auth-email">
+									Email address
+								</label>
 								<input
 									id="auth-email"
 									type="email"
