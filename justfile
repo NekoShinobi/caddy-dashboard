@@ -186,11 +186,12 @@ deps-update:
     days="{{ DEPS_MIN_AGE_DAYS }}"
     seconds="$(( days * 24 * 60 * 60 ))"
 
-    # -Zmin-publish-age is nightly-only. rust-toolchain.toml pins nightly, so
-    # this should hold; failing loudly beats silently updating with no cooldown.
-    if ! cargo -Z help 2>&1 | grep -q 'min-publish-age'; then
-      echo "error: this cargo has no -Zmin-publish-age, so the ${days}-day cooldown cannot be enforced." >&2
-      echo "Use a nightly cargo that lists min-publish-age in 'cargo -Z help'." >&2
+    # Cargo 1.100 stabilized registry.global-min-publish-age. Older versions
+    # may silently ignore the setting, so check before updating either lockfile.
+    if ! version=$(cargo --version) ||
+       ! [[ $version =~ ^cargo\ ([0-9]+)\.([0-9]+)\.[0-9]+ ]] ||
+       (( BASH_REMATCH[1] < 1 || (BASH_REMATCH[1] == 1 && BASH_REMATCH[2] < 100) )); then
+      echo "error: Cargo 1.100 or newer is required for the ${days}-day cooldown. Run 'rustup update'." >&2
       exit 1
     fi
 
@@ -198,7 +199,7 @@ deps-update:
     # package.json and walks every dependency to its newest major. Doing so
     # elsewhere took TypeScript from 5 to 7 in one step, which svelte-check does
     # not support. Use `deps-update-major` when major bumps are the intent.
-    cargo update -Z min-publish-age --config "registry.global-min-publish-age = \"${days} days\""
+    cargo update --config "registry.global-min-publish-age = \"${days} days\""
     cd ui && bun update --minimum-release-age "$seconds"
 
 # Bump frontend dependencies across major versions (review, then run `just ci`).
