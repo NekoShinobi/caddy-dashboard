@@ -5,8 +5,8 @@
     "": {
       "name": "ui",
       "dependencies": {
-        "@fontsource-variable/dm-sans": "^5.3.1",
-        "@fontsource-variable/jetbrains-mono": "^5.3.1",
+        "@fontsource-variable/dm-sans": "^6.0.0",
+        "@fontsource-variable/jetbrains-mono": "^6.0.0",
         "bits-ui": "^2.24.3",
         "chart.js": "^4.6.4",
         "dompurify": "^3.5.2",
@@ -71,9 +71,9 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@5.3.1", "", {}, "sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg=="],
+    "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@6.0.2", "", {}, "sha512-YUmSt85eXsQp4d9QtHAVQcXWaPfL9YSSTeF2P1wIcBJZ6XbcczKXuif+/r8tW7IFpk7hgtbugrqCRNv5160fFA=="],
 
-    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.1", "", {}, "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="],
+    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@6.0.2", "", {}, "sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 

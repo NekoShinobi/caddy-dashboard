@@ -20,8 +20,8 @@
 		"lint": "prettier --check . && eslint ."
 	},
 	"dependencies": {
-		"@fontsource-variable/dm-sans": "^5.3.1",
-		"@fontsource-variable/jetbrains-mono": "^5.3.1",
+		"@fontsource-variable/dm-sans": "^6.0.0",
+		"@fontsource-variable/jetbrains-mono": "^6.0.0",
 		"bits-ui": "^2.24.3",
 		"chart.js": "^4.6.4",
 		"dompurify": "^3.5.2",
